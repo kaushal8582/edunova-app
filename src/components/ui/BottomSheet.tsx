@@ -2,7 +2,6 @@ import { type ReactNode, useEffect, useRef } from 'react';
 import {
   Animated,
   KeyboardAvoidingView,
-  Platform,
   Pressable,
   StyleSheet,
   View,
@@ -69,10 +68,7 @@ export function BottomSheet({
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Dismiss" />
       </Animated.View>
       {keyboardAvoiding ? (
-        <KeyboardAvoidingView
-          behavior={Platform.OS === 'ios' ? 'padding' : undefined}
-          keyboardVerticalOffset={Platform.OS === 'ios' ? 8 : 0}
-          style={styles.avoid}>
+        <KeyboardAvoidingView behavior="padding" keyboardVerticalOffset={8} style={styles.avoid}>
           {body}
         </KeyboardAvoidingView>
       ) : (

@@ -11,6 +11,8 @@ import {
   type ViewStyle,
 } from 'react-native';
 
+import { useKeyboardScroll } from '@/components/ui/KeyboardFormScroll';
+
 import { BRAND } from '@/constants/brand';
 import { Lumina, Radius, Spacing } from '@/constants/theme';
 
@@ -18,7 +20,13 @@ export function AuthScreenShell({ children }: { children: ReactNode }) {
   return <View style={styles.shell}>{children}</View>;
 }
 
-export function BrandMark({ compact = false }: { compact?: boolean }) {
+export function BrandMark({
+  compact = false,
+  showPill = true,
+}: {
+  compact?: boolean;
+  showPill?: boolean;
+}) {
   return (
     <View style={styles.brandWrap}>
       <View style={[styles.logoCard, compact && styles.logoCardCompact]}>
@@ -29,7 +37,7 @@ export function BrandMark({ compact = false }: { compact?: boolean }) {
           accessibilityLabel={`${BRAND.name} logo`}
         />
       </View>
-      {!compact ? (
+      {!compact && showPill ? (
         <View style={styles.aiPill}>
           <Text style={styles.aiPillText}>✦  {BRAND.pill}</Text>
         </View>
@@ -89,12 +97,15 @@ export function AuthInput({
   left,
   right,
   containerStyle,
+  onFocus,
   ...props
 }: TextInputProps & {
   left?: ReactNode;
   right?: ReactNode;
   containerStyle?: ViewStyle;
 }) {
+  const keyboardScroll = useKeyboardScroll();
+
   return (
     <View style={[styles.inputWrap, containerStyle]}>
       {left ? <View style={styles.inputAddon}>{left}</View> : null}
@@ -103,6 +114,10 @@ export function AuthInput({
         style={styles.input}
         autoCapitalize="none"
         {...props}
+        onFocus={(event) => {
+          onFocus?.(event);
+          keyboardScroll?.onInputFocus(event.nativeEvent.target ?? null);
+        }}
       />
       {right ? <View style={styles.inputAddon}>{right}</View> : null}
     </View>

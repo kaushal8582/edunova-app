@@ -17,6 +17,7 @@
       }
     },
     "android": {
+      "package": "com.shikvya.app",
       "adaptiveIcon": {
         "backgroundColor": "#faf8ff",
         "foregroundImage": "./assets/images/shikvya-logo.jpg",

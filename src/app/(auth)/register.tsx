@@ -1,14 +1,6 @@
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ApiError } from '@/api/client';
@@ -23,6 +15,7 @@ import {
   FieldLabel,
   PrimaryButton,
 } from '@/components/auth/AuthUI';
+import { KeyboardFormScroll } from '@/components/ui/KeyboardFormScroll';
 import { useToast } from '@/components/ui/Toast';
 import { BRAND } from '@/constants/brand';
 import { Lumina, Radius, Spacing } from '@/constants/theme';
@@ -104,15 +97,11 @@ export default function RegisterScreen() {
 
   return (
     <AuthScreenShell>
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView
-          contentContainerStyle={[
-            styles.content,
-            { paddingTop: insets.top + 16, paddingBottom: insets.bottom + 24 },
-          ]}
-          keyboardShouldPersistTaps="handled">
+      <KeyboardFormScroll
+        contentContainerStyle={[
+          styles.content,
+          { paddingTop: insets.top + 16, paddingBottom: insets.bottom + 24 },
+        ]}>
           <BrandMark />
           <Text style={styles.headline}>Create Account</Text>
           <Text style={styles.subhead}>
@@ -217,8 +206,7 @@ export default function RegisterScreen() {
               Sign In
             </Text>
           </Text>
-        </ScrollView>
-      </KeyboardAvoidingView>
+      </KeyboardFormScroll>
     </AuthScreenShell>
   );
 }

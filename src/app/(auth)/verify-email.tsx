@@ -1,12 +1,6 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
-import {
-  KeyboardAvoidingView,
-  Platform,
-  ScrollView,
-  StyleSheet,
-  Text,
-} from 'react-native';
+import { StyleSheet, Text } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { ApiError } from '@/api/client';
@@ -19,6 +13,7 @@ import {
   FieldLabel,
   PrimaryButton,
 } from '@/components/auth/AuthUI';
+import { KeyboardFormScroll } from '@/components/ui/KeyboardFormScroll';
 import { useToast } from '@/components/ui/Toast';
 import { BRAND } from '@/constants/brand';
 import { Lumina, Spacing } from '@/constants/theme';
@@ -72,15 +67,11 @@ export default function VerifyEmailScreen() {
 
   return (
     <AuthScreenShell>
-      <KeyboardAvoidingView
-        style={{ flex: 1 }}
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-        <ScrollView
-          contentContainerStyle={[
-            styles.content,
-            { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 },
-          ]}
-          keyboardShouldPersistTaps="handled">
+      <KeyboardFormScroll
+        contentContainerStyle={[
+          styles.content,
+          { paddingTop: insets.top + 24, paddingBottom: insets.bottom + 24 },
+        ]}>
           <BrandMark />
           <Text style={styles.headline}>Verify Email</Text>
           <Text style={styles.subhead}>
@@ -121,8 +112,7 @@ export default function VerifyEmailScreen() {
           <Text style={styles.footer} onPress={() => router.replace('/(auth)/login')}>
             Back to Sign In
           </Text>
-        </ScrollView>
-      </KeyboardAvoidingView>
+      </KeyboardFormScroll>
     </AuthScreenShell>
   );
 }

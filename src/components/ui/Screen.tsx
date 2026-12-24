@@ -18,6 +18,7 @@ import { useAuth } from '@/auth/AuthContext';
 import { Lumina, Radius, Spacing } from '@/constants/theme';
 
 import { AppIcon } from './AppIcon';
+import { useKeyboardHeight } from './KeyboardFormScroll';
 
 export function Screen({
   title,
@@ -35,6 +36,7 @@ export function Screen({
   compact?: boolean;
 }) {
   const insets = useSafeAreaInsets();
+  const keyboardHeight = useKeyboardHeight();
   const { user, isAuthenticated } = useAuth();
   const [unreadCount, setUnreadCount] = useState(0);
   const initial =
@@ -106,7 +108,7 @@ export function Screen({
         contentContainerStyle={[
           styles.scroll,
           compact && styles.scrollCompact,
-          { paddingBottom: insets.bottom + 100 },
+          { paddingBottom: insets.bottom + 100 + keyboardHeight },
           contentStyle,
         ]}
         keyboardShouldPersistTaps="handled"

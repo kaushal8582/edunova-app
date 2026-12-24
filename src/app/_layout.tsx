@@ -1,7 +1,7 @@
 import { DarkTheme, DefaultTheme, Stack, ThemeProvider } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
-import { ActivityIndicator, useColorScheme, View } from 'react-native';
+import { ActivityIndicator, StyleSheet, useColorScheme, View } from 'react-native';
 
 import { AuthProvider, useAuth } from '@/auth/AuthContext';
 import { AnimatedSplashOverlay } from '@/components/animated-icon';
@@ -19,37 +19,30 @@ function RootNavigator() {
     }
   }, [bootstrapping]);
 
-  if (bootstrapping) {
-    return (
-      <View
-        style={{
-          flex: 1,
-          alignItems: 'center',
-          justifyContent: 'center',
-          backgroundColor: Lumina.background,
-        }}>
-        <ActivityIndicator color={Lumina.primary} size="large" />
-      </View>
-    );
-  }
-
   return (
-    <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: Lumina.background } }}>
-      <Stack.Protected guard={isAuthenticated}>
-        <Stack.Screen name="(tabs)" />
-        <Stack.Screen name="book/[bookId]/index" options={{ animation: 'slide_from_right' }} />
-        <Stack.Screen name="book/[bookId]/reader" options={{ animation: 'slide_from_right' }} />
-        <Stack.Screen name="pyq/paper/[paperId]" options={{ animation: 'slide_from_right' }} />
-        <Stack.Screen name="notifications" options={{ animation: 'slide_from_right' }} />
-        <Stack.Screen name="quiz/[setId]/index" options={{ animation: 'slide_from_right' }} />
-        <Stack.Screen name="quiz/[setId]/leaderboard" options={{ animation: 'slide_from_right' }} />
-        <Stack.Screen name="quiz/attempt/[attemptId]" options={{ animation: 'slide_from_right' }} />
-        <Stack.Screen name="quiz/attempt/[attemptId]/result" options={{ animation: 'slide_from_right' }} />
-      </Stack.Protected>
-      <Stack.Protected guard={!isAuthenticated}>
-        <Stack.Screen name="(auth)" />
-      </Stack.Protected>
-    </Stack>
+    <View style={styles.root}>
+      <Stack screenOptions={{ headerShown: false, contentStyle: { backgroundColor: Lumina.background } }}>
+        <Stack.Protected guard={isAuthenticated} redirectTo="/(auth)/login">
+          <Stack.Screen name="(tabs)" />
+          <Stack.Screen name="book/[bookId]/index" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="book/[bookId]/reader" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="pyq/paper/[paperId]" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="notifications" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="quiz/[setId]/index" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="quiz/[setId]/leaderboard" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="quiz/attempt/[attemptId]" options={{ animation: 'slide_from_right' }} />
+          <Stack.Screen name="quiz/attempt/[attemptId]/result" options={{ animation: 'slide_from_right' }} />
+        </Stack.Protected>
+        <Stack.Protected guard={!isAuthenticated} redirectTo="/">
+          <Stack.Screen name="(auth)" />
+        </Stack.Protected>
+      </Stack>
+      {bootstrapping ? (
+        <View style={styles.boot}>
+          <ActivityIndicator color={Lumina.primary} size="large" />
+        </View>
+      ) : null}
+    </View>
   );
 }
 
@@ -66,3 +59,16 @@ export default function RootLayout() {
     </AuthProvider>
   );
 }
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+    backgroundColor: Lumina.background,
+  },
+  boot: {
+    ...StyleSheet.absoluteFill,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: Lumina.background,
+  },
+});
